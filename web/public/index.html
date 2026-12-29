@@ -51,7 +51,7 @@
 
 <dialog id="dStick" class="dlg"><h2>ติดสติกเกอร์</h2><p id="stFor"></p><div class="stk" id="stk"></div><div class="acts"><button class="go" data-close>เสร็จแล้ว</button></div></dialog>
 
-<dialog id="dJump" class="dlg"><h2>ไปที่เดือน</h2><div class="yr"><button id="yPrev" aria-label="ปีก่อน">‹</button><b id="yNow"></b><button id="yNext" aria-label="ปีถัดไป">›</button></div><div class="mos" id="mos"></div><div class="acts"><button class="ghost" data-close>ปิด</button></div></dialog>
+<dialog id="dJump" class="dlg"><h2>ไปที่เดือน</h2><div class="yr"><button id="yPrev" aria-label="ปีก่อน">‹</button><b id="yNow"></b><button id="yNext" aria-label="ปีถัดไป">›</button></div><div class="mos" id="mos"></div><p class="samp" id="yInfo" aria-live="polite"></p><div class="acts"><button class="ghost" data-close>ปิด</button></div></dialog>
 
 <dialog id="dFind" class="dlg"><h2>ค้นหา</h2><label>โน้ต วันหยุด หรือวันสำคัญ<input type="search" id="q" placeholder="เช่น สงกรานต์"></label><div class="res" id="res"></div><div class="acts"><button class="ghost" data-close>ปิด</button></div></dialog>
 
@@ -65,8 +65,10 @@
   <div class="paper"><svg id="iSvg" viewBox="0 0 400 300" role="img" aria-label="พื้นที่เขียนลายมือ"></svg></div>
   <div class="tools" id="iTools"></div></dialog>
 
+<div id="upd" role="status"></div>
 <div id="toast" role="status"></div>
 <script src="astronomy.browser.min.js"></script>
+<script src="holidays.js"></script>
 <script src="core.js"></script>
 <script src="store.js"></script>
 <script src="db.js"></script>

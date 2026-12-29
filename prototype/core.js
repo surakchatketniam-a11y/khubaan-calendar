@@ -1,9 +1,9 @@
 /* core.js — ตรรกะปฏิทินล้วน ๆ ไม่แตะ DOM ใช้ได้ทั้งเบราว์เซอร์ (window.Cal) และ Node (module.exports)
    วันที่ทั้งหมดเป็นคีย์ "YYYY-MM-DD" (ค.ศ.) และคิดเวลาไทย UTC+7 คงที่ */
 (function (root, make) {
-  if (typeof module === 'object' && module.exports) module.exports = make(require('./astronomy.browser.min.js'));
-  else root.Cal = make(root.Astronomy);
-})(typeof self !== 'undefined' ? self : this, function (Astro) {
+  if (typeof module === 'object' && module.exports) module.exports = make(require('./astronomy.browser.min.js'), require('./holidays.js'));
+  else root.Cal = make(root.Astronomy, root.Holidays);
+})(typeof self !== 'undefined' ? self : this, function (Astro, Hol) {
   const DAY = 864e5, mod = (a, n) => ((a % n) + n) % n;
   const toN = k => { const [y, m, d] = k.split('-').map(Number); return Date.UTC(y, m - 1, d) / DAY; };
   const toK = n => new Date(n * DAY).toISOString().slice(0, 10);
@@ -101,10 +101,8 @@
   const hhmm = m => { m = Math.floor(m); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
 
   /* ---------- วันหยุดและวันสำคัญ ---------- */
-  const FIXED = { '01-01': 'วันขึ้นปีใหม่', '04-06': 'วันจักรี', '04-13': 'วันสงกรานต์', '04-14': 'วันสงกรานต์', '04-15': 'วันสงกรานต์', '05-04': 'วันฉัตรมงคล', '06-03': 'วันเฉลิมพระชนมพรรษา พระราชินี', '07-28': 'วันเฉลิมพระชนมพรรษา ร.10', '08-12': 'วันแม่แห่งชาติ', '10-13': 'วันนวมินทรมหาราช', '10-23': 'วันปิยมหาราช', '12-05': 'วันพ่อแห่งชาติ', '12-10': 'วันรัฐธรรมนูญ', '12-31': 'วันสิ้นปี' };
-  const SPECIAL = { // วันหยุดชดเชยและกรณีพิเศษ ต้องอัปเดตทุกปีจากประกาศ
-    '2026-01-02': 'วันหยุดพิเศษ', '2026-06-01': 'ชดเชยวันวิสาขบูชา', '2026-12-07': 'ชดเชยวันพ่อแห่งชาติ', '2026-12-16': 'วันหยุดกรณีพิเศษ',
-    '2027-02-22': 'ชดเชยวันมาฆบูชา', '2027-10-25': 'ชดเชยวันปิยมหาราช', '2027-12-06': 'ชดเชยวันพ่อแห่งชาติ' };
+  /* ข้อมูลอยู่ใน holidays.js */
+  const FIXED = Hol.every, SPECIAL = Object.assign({}, ...Object.values(Hol.years).map(y => y.days));
   const OBSERVE = { '01-16': 'วันครู', '02-14': 'วันวาเลนไทน์', '05-01': 'วันแรงงาน', '12-25': 'วันคริสต์มาส' };
   const CNFEST = { '1-1': 'ตรุษจีน', '1-15': 'หยวนเซียว', '5-5': 'ไหว้บ๊ะจ่าง', '7-15': 'สารทจีน', '8-15': 'ไหว้พระจันทร์', '9-1': 'เริ่มเทศกาลกินเจ' };
   function buddhist(k) {

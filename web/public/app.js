@@ -46,6 +46,8 @@ let sel = today, Y = +today.slice(0, 4), M = +today.slice(5, 7);
 let tt; function toast(t) { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), 2600); }
 
 const longDate = k => `วัน${C.WD[C.dow(k)]}ที่ ${+k.slice(8)} ${C.MO[+k.slice(5, 7) - 1]} ${+k.slice(0, 4) + 543}`;
+const HOLST = { complete: 'ครบตามประกาศ', waiting: 'รอยืนยัน', partial: 'ยังไม่ครบ' };
+const holInfo = y => { const h = Holidays.years[y]; return h ? HOLST[h.status] + (h.note ? ' — ' + h.note : '') : 'ไม่มีข้อมูล'; };
 const evOf = k => [...C.events(k).filter(e => e.type !== 'cn' || S.set.cnfest && !S.set.simple), ...S.ics.filter(e => e.date === k).map(e => ({ name: e.name, type: 'x' }))];
 const notesOf = k => S.notes.filter(n => C.occurs(n, k)).sort((a, b) => (a.time || '99').localeCompare(b.time || '99'));
 const REP = { day: 'ทุกวัน', week: 'ทุกสัปดาห์', month: 'ทุกเดือน', year: 'ทุกปี', holy: 'ทุกวันพระ' };
@@ -179,7 +181,7 @@ $('bStick').onclick = () => { drawStick(); $('dStick').showModal(); };
 $('stk').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; const a = S.stick[sel] ||= [], i = a.indexOf(b.dataset.s); i < 0 ? a.push(b.dataset.s) : a.splice(i, 1); if (!a.length) delete S.stick[sel]; commit(); drawStick(); };
 
 let jy = Y;
-function drawJump() { $('yNow').textContent = 'พ.ศ. ' + (jy + 543); $('mos').innerHTML = C.MO.map((m, i) => `<button data-m="${i + 1}"${jy === Y && i + 1 === M ? ' aria-current="true"' : ''}>${m}</button>`).join(''); }
+function drawJump() { $('yInfo').textContent = `วันหยุด: ${holInfo(jy + 543)}`; $('yNow').textContent = 'พ.ศ. ' + (jy + 543); $('mos').innerHTML = C.MO.map((m, i) => `<button data-m="${i + 1}"${jy === Y && i + 1 === M ? ' aria-current="true"' : ''}>${m}</button>`).join(''); }
 $('jumpBtn').onclick = () => { jy = Y; drawJump(); $('dJump').showModal(); };
 $('yPrev').onclick = () => { jy = Math.max(2022, jy - 1); drawJump(); }; $('yNext').onclick = () => { jy = Math.min(2027, jy + 1); drawJump(); };
 $('mos').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { $('dJump').close(); go(jy, +b.dataset.m); } };
@@ -277,9 +279,10 @@ function drawSet() {
 <h3>การเตือนและข้อมูล</h3><div class="rowb"><button class="ghost" id="tAlarm">ลองเสียงเตือน</button><button class="ghost" id="bkSave">บันทึกไฟล์สำรอง</button></div>
 <label style="margin-top:14px">กู้คืนจากไฟล์สำรอง (แทนข้อมูลปัจจุบัน)<br><input type="file" id="bkIn" accept=".json,application/json"></label>
 <label style="margin-top:14px">เพิ่มวันหยุดจากไฟล์ .ics<br><input type="file" id="icsIn" accept=".ics,text/calendar"></label>${S.ics.length ? `<button class="ghost" id="icsClr">ลบวันหยุดที่นำเข้า ${S.ics.length} รายการ</button>` : ''}
-<p class="samp">วันหยุดปี 2570 อิงประกาศธนาคารแห่งประเทศไทย รอเทียบกับประกาศวันหยุดราชการ ฤกษ์และกาลโยคเป็นความเชื่อตามตำรา</p>
-<h3>เกี่ยวกับและเครดิต</h3><p class="credit">เว็บปฏิทินคู่บ้านเขียนขึ้นใหม่ คู่กับแอป Android ที่พัฒนาต่อจาก <a href="https://github.com/somboonsrs/thai-calendar" target="_blank" rel="noopener">Thai Calendar (ปฏิทินไทย) โดย suksmile</a><br>ใช้ astronomy-engine (MIT, Don Cross), Firebase JS SDK (Apache-2.0) และฟอนต์ Sarabun, Trirong (SIL OFL 1.1, Cadson Demak)<br>ไม่มีโฆษณาและไม่มีตัวติดตาม ถ้าไม่ล็อกอิน ข้อมูลอยู่ในเครื่องนี้เท่านั้น ถ้าล็อกอิน ข้อมูลจะเก็บบน Firebase ของ Google ที่สิงคโปร์ และผู้ดูแลระบบเข้าถึงได้ทางเทคนิค</p>`;
-  drawAcct();
+<details class="samp hol"><summary>สถานะข้อมูลวันหยุดแต่ละปี</summary><ul>${Object.keys(Holidays.years).reverse().map(y => `<li><b>${y}</b> ${holInfo(y)}</li>`).join('')}</ul><p>ปรับปรุงข้อมูลเมื่อ ${longDate(Holidays.updated)}</p></details>
+<p class="samp">ฤกษ์และกาลโยคเป็นความเชื่อตามตำรา</p>
+<h3>เกี่ยวกับและเครดิต</h3><div class="rowb"><button class="ghost" id="updBtn" hidden></button></div><p class="credit">เว็บปฏิทินคู่บ้านเขียนขึ้นใหม่ คู่กับแอป Android ที่พัฒนาต่อจาก <a href="https://github.com/somboonsrs/thai-calendar" target="_blank" rel="noopener">Thai Calendar (ปฏิทินไทย) โดย suksmile</a><br>ใช้ astronomy-engine (MIT, Don Cross), Firebase JS SDK (Apache-2.0) และฟอนต์ Sarabun, Trirong (SIL OFL 1.1, Cadson Demak)<br>ไม่มีโฆษณาและไม่มีตัวติดตาม ถ้าไม่ล็อกอิน ข้อมูลอยู่ในเครื่องนี้เท่านั้น ถ้าล็อกอิน ข้อมูลจะเก็บบน Firebase ของ Google ที่สิงคโปร์ และผู้ดูแลระบบเข้าถึงได้ทางเทคนิค <a href="privacy.html">อ่านเรื่องความเป็นส่วนตัว</a></p>`;
+  drawAcct(); drawUpd();
 }
 $('bSet').onclick = () => { loadSync().catch(() => {}); drawSet(); $('dSet').showModal(); };
 $('setBody').addEventListener('change', async e => {
@@ -299,6 +302,7 @@ $('setBody').addEventListener('click', async e => {
   if (id === 'tAlarm') { $('dSet').close(); unlockAudio(); ring({ text: 'ทดสอบเสียงเตือน', time: C.hhmm(nowMin()) }, today); }
   if (id === 'bkSave') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = `ปฏิทินคู่บ้าน-${today}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); }
   if (id === 'icsClr') { S.ics = []; commit(); drawSet(); }
+  if (id === 'updBtn') checkUpdate();
   if (id === 'login') login();
   if (id === 'logout') logout();
   if (id === 'wipe') wipe();
@@ -357,7 +361,7 @@ async function wipe() {
 }
 function drawAcct() {
   const el = $('acct'); if (!el) return;
-  if (space === 'local') { el.innerHTML = '<p>ข้อมูลเก็บในเครื่องนี้ ล็อกอินเพื่อให้โน้ตและลายมือตรงกันทุกเครื่อง</p><button class="go" id="login">ล็อกอินด้วย Google</button>'; return; }
+  if (space === 'local') { el.innerHTML = '<p>ข้อมูลเก็บในเครื่องนี้ ล็อกอินเพื่อให้โน้ตและลายมือตรงกันทุกเครื่อง</p><button class="go" id="login">ล็อกอินด้วย Google</button><p class="samp"><a href="privacy.html">ล็อกอินแล้วเก็บข้อมูลอะไรบ้าง</a></p>'; return; }
   const n = unsent(), t = !navigator.onLine || !state ? (n ? `ออฟไลน์อยู่ มี ${n} รายการรอส่ง` : navigator.onLine ? 'กำลังเชื่อมต่อ' : 'ออฟไลน์อยู่ ใช้ต่อได้ตามปกติ')
     : state.error === 'too-large' ? 'ลายมือบางวันใหญ่เกินไป ยังไม่ได้ซิงก์วันนั้น' : state.error ? `ซิงก์ไม่สำเร็จ จะลองใหม่เอง${n ? ` มี ${n} รายการรอส่ง` : ''}` : n ? `กำลังส่ง ${n} รายการ` : state.live ? 'ซิงก์ครบแล้ว' : 'กำลังเชื่อมต่อ';
   el.innerHTML = `<p>บัญชี <b>${esc(user)}</b><br><span role="status">${t}</span></p><div class="rowb"><button class="ghost" id="logout">ออกจากระบบ</button><button class="ghost danger" id="wipe">ลบข้อมูลบนคลาวด์</button></div>`;
@@ -384,12 +388,33 @@ setInterval(() => ready && tick(), 1000); setInterval(() => ready && checkAlarms
   ready = true; draw(); navigator.storage?.persist?.().catch(() => {});
   if (space !== 'local' && navigator.onLine) loadSync().catch(() => {});
 })();
-/* รุ่นใหม่: เปลี่ยนตอนผู้ใช้ไม่ได้มองและไม่มีกล่องเปิดค้าง เพื่อไม่ให้ข้อความที่พิมพ์อยู่หาย */
+/* ---------- รุ่นใหม่ ----------
+   บอกผู้ใช้แล้วให้กดเอง ถ้ายังไม่กด จะเปลี่ยนให้ตอนพับหน้าจอและไม่มีกล่องเปิดค้าง ข้อความที่พิมพ์อยู่จึงไม่หาย */
+let reg = null, fresh = false, swap = false;
+function drawUpd() { const b = $('updBtn'); if (b) { b.textContent = fresh ? 'อัปเดตเป็นรุ่นใหม่' : 'ตรวจหารุ่นใหม่'; b.className = fresh ? 'go' : 'ghost'; b.hidden = !reg; } }
+function onFresh() {
+  if (fresh) return; fresh = true; drawUpd();
+  $('upd').innerHTML = '<span>มีรุ่นใหม่พร้อมใช้</span><button class="go" id="updGo">อัปเดต</button><button class="ghost" id="updNo">ภายหลัง</button>';
+  $('updGo').onclick = update; $('updNo').onclick = () => $('upd').replaceChildren();
+}
+async function update() { await writing; if (reg.waiting) { swap = true; reg.waiting.postMessage('skip'); } else location.reload(); }
+async function checkUpdate() {
+  if (fresh) return update();
+  try {
+    await reg.update(); const w = reg.installing;
+    if (w) { toast('พบรุ่นใหม่ กำลังดาวน์โหลด'); return; }
+    if (!reg.waiting) toast('เป็นรุ่นล่าสุดแล้ว');
+  } catch { toast('ตรวจไม่ได้ ลองใหม่เมื่อมีเน็ต'); }
+}
 if ('serviceWorker' in navigator && location.port !== '5055') {
-  let swap = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (swap) location.reload(); });
-  navigator.serviceWorker.register('sw.js').then(r => addEventListener('visibilitychange', () => {
-    if (document.hidden) { if (r.waiting && !document.querySelector('dialog[open]')) { swap = true; r.waiting.postMessage('skip'); } } else r.update().catch(() => {});
-  })).catch(console.error);
+  const sw = navigator.serviceWorker, had = !!sw.controller;
+  sw.addEventListener('controllerchange', () => { if (swap) location.reload(); else if (had) onFresh(); }); // แท็บอื่นเพิ่งอัปเดต หน้านี้ยังเป็นรุ่นเก่า
+  sw.register('sw.js').then(r => {
+    reg = r; drawUpd(); if (r.waiting && r.active) onFresh();
+    r.addEventListener('updatefound', () => { const w = r.installing; w.addEventListener('statechange', () => { if (w.state === 'installed' && r.active) onFresh(); }); });
+    const look = () => r.update().catch(() => {});
+    addEventListener('visibilitychange', () => { if (!document.hidden) look(); else if (fresh && !document.querySelector('dialog[open]')) update(); });
+    setInterval(look, 36e5); // เปิดตั้งโต๊ะทิ้งไว้ทั้งวันก็รู้ว่ามีรุ่นใหม่
+  }).catch(console.error);
 }
 }

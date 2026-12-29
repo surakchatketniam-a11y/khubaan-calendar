@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
-for (const f of ['core.js', 'astronomy.browser.min.js']) copyFileSync('../prototype/' + f, 'public/' + f);
+for (const f of ['core.js', 'holidays.js', 'astronomy.browser.min.js']) copyFileSync('../prototype/' + f, 'public/' + f);
 await build({ entryPoints: ['src/sync.mjs'], bundle: true, minify: true, format: 'iife', target: 'es2021', outfile: 'public/sync.js', legalComments: 'eof' });
 const files = readdirSync('public', { recursive: true, withFileTypes: true }).filter(f => f.isFile() && f.name !== 'sw.js')
   .map(f => (f.parentPath.replaceAll('\\', '/') + '/' + f.name).replace(/^public\//, '')).sort();

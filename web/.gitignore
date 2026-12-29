@@ -4,5 +4,6 @@ node_modules/
 # สร้างจาก build.mjs
 public/sync.js
 public/core.js
+public/holidays.js
 public/astronomy.browser.min.js
 public/sw.js

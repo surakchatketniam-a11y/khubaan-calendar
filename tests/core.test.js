@@ -62,3 +62,16 @@ test('เตือนซ้ำ', () => {
   assert.ok(!C.occurs(n('2026-12-01', 'none'), '2026-12-02'));
 });
 test('อ่าน .ics', () => assert.deepEqual(C.parseICS('BEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20270101\r\nSUMMARY:New\\, Year\r\nEND:VEVENT'), [{ date: '2027-01-01', name: 'New, Year' }]));
+test('ไฟล์ข้อมูลวันหยุดถูกรูปแบบ', () => {
+  const H = require('../prototype/holidays.js'), real = k => C.toK(C.toN(k)) === k;
+  assert.ok(real(H.updated)); for (const md in H.every) assert.ok(real('2024-' + md) && H.every[md], md);
+  for (let y = 2565; y <= 2570; y++) assert.ok(H.years[y], `ต้องมีสถานะของปี ${y}`);
+  for (const [y, h] of Object.entries(H.years)) {
+    assert.ok(['complete', 'waiting', 'partial'].includes(h.status), y); assert.ok(h.status === 'complete' || h.note, `${y} ต้องบอกว่าขาดอะไร`);
+    if (Object.keys(h.days).length) assert.ok(h.source.length, `${y} ต้องมีที่มา`);
+    for (const [k, name] of Object.entries(h.days)) {
+      assert.ok(real(k) && +k.slice(0, 4) === +y - 543 && name, `${k} ผิดรูปแบบหรือผิดปี`);
+      assert.ok(!H.every[k.slice(5)], `${k} ซ้ำกับวันหยุดประจำปี`); has(k, name);
+    }
+  }
+});

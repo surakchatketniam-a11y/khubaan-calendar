@@ -8,7 +8,7 @@ addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/__/')) return;
   e.respondWith((async () => {
     const c = await caches.open(V);
-    return await c.match(e.request.mode === 'navigate' ? '/' : e.request, { ignoreSearch: true }) || fetch(e.request);
+    return await c.match(e.request, { ignoreSearch: true }) || (e.request.mode === 'navigate' && await c.match('/')) || fetch(e.request);
   })());
 });
 addEventListener('notificationclick', e => {
