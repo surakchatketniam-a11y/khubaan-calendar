@@ -1,3 +1,4 @@
+# แก้ไขจากต้นฉบับ Thai Calendar ของ suksmile โดยโปรเจกต์ปฏิทินคู่บ้าน (ธ.ค. 2569): appId
 # Story 9 E2E smoke (Flow 5 / 1.9-E2E-001):
 # 1. เปิดแอปครั้งแรก → ตั้ง PIN 1234 สองรอบ → เห็นรหัสกู้ → จบตั้งครั้งแรก → เห็นคำแนะนำครั้งเดียว → แตะหาย
 # 2. แตะค้างชื่อเดือน 3+ วิ → เปิด pin-pad → ใส่ PIN ผิดเห็นข้อความ → ใส่ PIN ถูกเปิดการตั้งค่า
@@ -5,7 +6,7 @@
 # 4. stopApp + launchApp (ไม่ล้างข้อมูล) → เข้าหน้าเดือนตรงทันที (ไม่วนหน้าตั้งครั้งแรก)
 # 5. (Story 9 improve) เข้าวันหยุด → เพิ่มวันหยุดวันนี้ (ชื่อ ASCII เพราะ Maestro inputText พิมพ์ไทยไม่ได้) → กลับหน้าเดือนเห็นชื่อในช่องวัน → ลบทิ้ง
 # รัน: powershell -ExecutionPolicy Bypass -File tools\run-emulator-tests.ps1 -Serial <emulator-serial> -Mode maestro -MaestroTarget .maestro/settings-pin-smoke.yaml
-appId: com.thaicalendar.desk
+appId: app.khubaan.calendar
 ---
 - launchApp:
     clearState: true

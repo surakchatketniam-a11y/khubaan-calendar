@@ -1,3 +1,4 @@
+// แก้ไขจากต้นฉบับ Thai Calendar ของ suksmile โดยโปรเจกต์ปฏิทินคู่บ้าน (ธ.ค. 2569): แท็กหน้าเครดิต
 package com.thaicalendar.desk.settings
 
 import com.thaicalendar.desk.reminder.ReadinessIssue
@@ -52,7 +53,12 @@ object SettingsTags {
     const val SETTINGS_ROW_BACKUP = "settings_row_backup"
     const val SETTINGS_ROW_KIOSK = "settings_row_kiosk"
     const val SETTINGS_ROW_CHANGE_PIN = "settings_row_change_pin"
+    const val SETTINGS_ROW_CREDITS = "settings_row_credits"
     const val SETTINGS_ROW_LICENSES = "settings_row_licenses"
+
+    // หน้าย่อยเกี่ยวกับแอปและเครดิต
+    const val CREDITS_ROOT = "credits_root"
+    const val CREDITS_SOURCE_LINK = "credits_source_link"
 
     // หน้าย่อยใบอนุญาตโอเพนซอร์ส
     const val LICENSES_ROOT = "licenses_root"

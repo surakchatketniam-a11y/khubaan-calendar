@@ -1,9 +1,10 @@
+# แก้ไขจากต้นฉบับ Thai Calendar ของ suksmile โดยโปรเจกต์ปฏิทินคู่บ้าน (ธ.ค. 2569): appId
 # Story 6 E2E smoke (Flow 1 / 1.6-E2E-001 + R-006 20x flip stress):
 # เปิดแอปเขียนลงช่องวันทันที (ไม่กดปุ่มโหมด) → stopApp + launchApp (ไม่ล้างข้อมูล) ยืนยันเส้นยังอยู่ →
 # พลิกไป 3 เดือนก่อนเขียน → กลับวันนี้ยืนยันเส้นเดือนปัจจุบันยังอยู่ → พลิกย้อนไป 3 เดือนก่อนยืนยันเส้นอยู่ →
 # สลับเดือน 20 รอบบนทาง Ink front-buffer จริง (API 35) และทาง Canvas (API 28) crash 0/20
 # รัน: powershell -ExecutionPolicy Bypass -File tools\run-emulator-tests.ps1 -Serial <emulator-serial> -Mode maestro -MaestroTarget .maestro/month-ink-smoke.yaml
-appId: com.thaicalendar.desk
+appId: app.khubaan.calendar
 ---
 - launchApp:
     clearState: true

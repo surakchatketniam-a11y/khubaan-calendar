@@ -1,9 +1,10 @@
+# แก้ไขจากต้นฉบับ Thai Calendar ของ suksmile โดยโปรเจกต์ปฏิทินคู่บ้าน (ธ.ค. 2569): appId
 # Story 4 / Theme Redesign E2E smoke (Flow 3 / 1.4-E2E-001):
 # เปิดแอป (ธีมใหม่เป็นค่าเริ่มต้น ไม่มีเดือนอังกฤษ) → ปัดซ้าย/ขวาแถบหัวเดือน → แตะเดือนก่อนหน้า →
 # ลากบนตารางไม่พลิกเดือน → ปุ่ม "กลับวันนี้" → พลิกไปปี 2571 (จำกัด ≤ 36 ครั้ง) เห็น notice-bar เลขไทย →
 # กลับเดือนปัจจุบัน → เปิดตัวเลือกเดือน/ปี
 # รัน: maestro --device <emulator-serial> test .maestro/month-view-smoke.yaml
-appId: com.thaicalendar.desk
+appId: app.khubaan.calendar
 ---
 - launchApp:
     clearState: true

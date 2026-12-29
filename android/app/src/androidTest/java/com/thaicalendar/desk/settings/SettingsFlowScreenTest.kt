@@ -1,3 +1,4 @@
+// แก้ไขจากต้นฉบับ Thai Calendar ของ suksmile โดยโปรเจกต์ปฏิทินคู่บ้าน (ธ.ค. 2569): เทสต์หน้าเครดิต
 package com.thaicalendar.desk.settings
 
 import android.content.Context
@@ -706,6 +707,13 @@ class SettingsFlowScreenTest {
         rule.onNodeWithTag(SettingsTags.SETTINGS_ROW_LICENSES).assertExists()
         rule.onNodeWithTag(SettingsTags.SETTINGS_ROW_CHINESE).assertIsDisplayed()
         vm.close()
+    }
+
+    @Test
+    fun creditsSubScreen_showsUpstreamCreditAndLink() {
+        rule.setContent { CreditsSubScreen() }
+        rule.onNodeWithText("พัฒนาต่อจาก Thai Calendar (ปฏิทินไทย) โดย suksmile").assertIsDisplayed()
+        rule.onNodeWithTag(SettingsTags.CREDITS_SOURCE_LINK).assertIsDisplayed()
     }
 
     @Test

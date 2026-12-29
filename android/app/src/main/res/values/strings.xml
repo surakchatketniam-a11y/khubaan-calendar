@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- แก้ไขจากต้นฉบับ Thai Calendar ของ suksmile โดยโปรเจกต์ปฏิทินคู่บ้าน (ธ.ค. 2569) -->
 <resources>
-    <string name="app_name">ปฏิทินไทย</string>
+    <string name="app_name">ปฏิทินคู่บ้าน</string>
 </resources>

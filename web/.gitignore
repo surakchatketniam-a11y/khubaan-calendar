@@ -1,0 +1,8 @@
+node_modules/
+.firebase/
+*.log
+# สร้างจาก build.mjs
+public/sync.js
+public/core.js
+public/astronomy.browser.min.js
+public/sw.js

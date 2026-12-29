@@ -1,8 +1,9 @@
+# แก้ไขจากต้นฉบับ Thai Calendar ของ suksmile โดยโปรเจกต์ปฏิทินคู่บ้าน (ธ.ค. 2569): appId
 # Story 14 E2E smoke (หน้าการตั้งค่า → การเตือน):
 # เปิดแอป → ผ่านตั้งครั้งแรก (รวมขั้นลองฟัง) → แตะค้างชื่อเดือนเข้า PIN → การตั้งค่า → การเตือน →
 # ปิด/เปิดสวิตช์ "เตือนวันพระ" → เห็นแถวความพร้อม → เปิดหน้าคำแนะนำ → กลับหน้าการเตือน → กลับหน้าหลัก → หน้าเดือน
 # รัน (emulator เท่านั้น): tools/run-emulator-tests.ps1 -Serial emulator-5554 -Mode maestro -MaestroTarget .maestro/reminder-settings-smoke.yaml
-appId: com.thaicalendar.desk
+appId: app.khubaan.calendar
 ---
 - launchApp:
     clearState: true

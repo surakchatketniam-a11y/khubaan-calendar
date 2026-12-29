@@ -1,3 +1,4 @@
+// แก้ไขจากต้นฉบับ Thai Calendar ของ suksmile โดยโปรเจกต์ปฏิทินคู่บ้าน (ธ.ค. 2569): เพิ่มหน้าเกี่ยวกับแอปและเครดิต
 package com.thaicalendar.desk.settings
 
 import androidx.compose.foundation.BorderStroke
@@ -81,6 +82,7 @@ enum class SettingsSubScreen {
     BACKUP,
     KIOSK,
     CHANGE_PIN,
+    CREDITS,
     LICENSES,
     ;
 
@@ -160,6 +162,7 @@ fun SettingsFlow(
                 SettingsSubScreen.BACKUP -> "สำรองข้อมูล"
                 SettingsSubScreen.KIOSK -> "หน้าจอหลักของเครื่อง"
                 SettingsSubScreen.CHANGE_PIN -> "เปลี่ยน PIN"
+                SettingsSubScreen.CREDITS -> CREDITS_TITLE
                 SettingsSubScreen.LICENSES -> "ใบอนุญาตโอเพนซอร์ส"
             }
             val backLabel = if (subScreen == SettingsSubScreen.MAIN) "กลับหน้าปฏิทิน" else "กลับ"
@@ -222,6 +225,7 @@ fun SettingsFlow(
                             onOpenBackup = { onNavigateSubScreen(SettingsSubScreen.BACKUP) },
                             onOpenKiosk = { onNavigateSubScreen(SettingsSubScreen.KIOSK) },
                             onOpenChangePin = { onNavigateSubScreen(SettingsSubScreen.CHANGE_PIN) },
+                            onOpenCredits = { onNavigateSubScreen(SettingsSubScreen.CREDITS) },
                             onOpenLicenses = { onNavigateSubScreen(SettingsSubScreen.LICENSES) },
                         )
 
@@ -300,6 +304,8 @@ fun SettingsFlow(
                             },
                         )
 
+                        SettingsSubScreen.CREDITS -> CreditsSubScreen()
+
                         SettingsSubScreen.LICENSES -> LicensesSubScreen()
                     }
                 }
@@ -371,6 +377,7 @@ private fun SettingsMainList(
     onOpenBackup: () -> Unit,
     onOpenKiosk: () -> Unit,
     onOpenChangePin: () -> Unit,
+    onOpenCredits: () -> Unit,
     onOpenLicenses: () -> Unit,
 ) {
     val colors = LocalCalendarColors.current
@@ -501,7 +508,16 @@ private fun SettingsMainList(
     )
     HorizontalDivider(thickness = 1.dp, color = colors.gridLine)
 
-    // 7. ใบอนุญาตโอเพนซอร์ส
+    // 7. เกี่ยวกับแอปและเครดิต
+    SettingsNavigationRow(
+        title = CREDITS_TITLE,
+        value = "ผู้พัฒนาต้นฉบับและรุ่นของแอป",
+        testTag = SettingsTags.SETTINGS_ROW_CREDITS,
+        onClick = onOpenCredits,
+    )
+    HorizontalDivider(thickness = 1.dp, color = colors.gridLine)
+
+    // 8. ใบอนุญาตโอเพนซอร์ส
     SettingsNavigationRow(
         title = "ใบอนุญาตโอเพนซอร์ส",
         value = "ฟอนต์ ไลบรารี และข้อมูลที่ใช้",

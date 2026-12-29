@@ -1,6 +1,7 @@
+# แก้ไขจากต้นฉบับ Thai Calendar ของ suksmile โดยโปรเจกต์ปฏิทินคู่บ้าน (ธ.ค. 2569): appId
 # Subflow สำหรับผ่านหน้าตั้งครั้งแรก (Story 9) ใน Maestro smoke tests:
 # ตรวจวันที่ ("ถูกแล้ว") → ตั้ง PIN 1234 สองรอบ → จดรหัสกู้ → ข้ามหน้าจอหลัก → ลองฟังเสียงเตือน (Story 14) → ปิดคำแนะนำครั้งเดียว
-appId: com.thaicalendar.desk
+appId: app.khubaan.calendar
 ---
 - extendedWaitUntil:
     visible:

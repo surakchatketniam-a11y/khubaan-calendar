@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ปฏิทินคู่บ้าน</title>
+<meta name="description" content="ปฏิทินตั้งโต๊ะไทย–จีน ดูข้างขึ้นข้างแรม วันพระ วันหยุด ฤกษ์บน จดโน้ต ติดสติกเกอร์ และเขียนลายมือลงในวันได้ ใช้ได้แม้ไม่มีเน็ต">
+<meta name="theme-color" content="#a9161b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section class="sheet" id="sheet" aria-label="ปฏิทินรายเดือน">
+    <div class="rings" aria-hidden="true"></div>
+    <header class="mast">
+      <button class="nav" id="prev" aria-label="เดือนก่อน"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+      <button class="mname" id="jumpBtn" aria-label="เลือกเดือนและปี"><b id="mTh"></b><span id="mSub"></span></button>
+      <div class="mnum" id="mNum" aria-hidden="true"></div>
+      <div class="men"><b id="mEn"></b><span id="mCn" lang="zh-Hant"></span></div>
+      <button class="nav" id="next" aria-label="เดือนถัดไป"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+    </header>
+    <div class="now"><span id="clock"></span><span id="nowRerk"></span><button id="todayBtn">กลับมาวันนี้</button></div>
+    <div class="wd" id="wd"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <aside class="leaf" id="leaf" aria-live="polite" aria-label="รายละเอียดวันที่เลือก"></aside>
+
+  <nav class="bar" aria-label="เครื่องมือ">
+    <button id="bNote"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>โน้ต</button>
+    <button id="bStick"><svg viewBox="0 0 24 24"><path d="M20 13V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7zM20 13h-5a2 2 0 0 0-2 2v5"/></svg>สติกเกอร์</button>
+    <button id="bInk"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg>เขียน</button>
+    <button id="bFind"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>ค้นหา</button>
+    <button id="bSet"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>ตั้งค่า</button>
+  </nav>
+</main>
+
+<dialog id="dNote" class="dlg"><form id="fNote" method="dialog">
+  <h2 id="nTitle">โน้ตใหม่</h2>
+  <label>ข้อความ<textarea id="nText" rows="2" maxlength="2000" placeholder="เช่น นัดหมอฟัน"></textarea></label>
+  <div class="two"><label>วันที่<input type="date" id="nDate"></label><label>เวลา (เว้นว่างได้)<input type="time" id="nTime"></label></div>
+  <div class="two"><label>เตือนซ้ำ<select id="nRepeat"><option value="none">ไม่ซ้ำ</option><option value="day">ทุกวัน</option><option value="week">ทุกสัปดาห์</option><option value="month">ทุกเดือน</option><option value="year">ทุกปี</option><option value="holy">ทุกวันพระ</option></select></label>
+  <label>เตือนล่วงหน้า<select id="nLead"><option value="0">ตรงเวลา</option><option value="10">10 นาที</option><option value="30">30 นาที</option><option value="60">1 ชั่วโมง</option></select></label></div>
+  <p class="err" id="nErr" role="alert"></p>
+  <div class="acts"><button type="button" id="nDel" class="ghost">ลบโน้ต</button><button type="button" class="ghost" data-close>ยกเลิก</button><button type="submit" class="go">บันทึก</button></div>
+</form></dialog>
+
+<dialog id="dStick" class="dlg"><h2>ติดสติกเกอร์</h2><p id="stFor"></p><div class="stk" id="stk"></div><div class="acts"><button class="go" data-close>เสร็จแล้ว</button></div></dialog>
+
+<dialog id="dJump" class="dlg"><h2>ไปที่เดือน</h2><div class="yr"><button id="yPrev" aria-label="ปีก่อน">‹</button><b id="yNow"></b><button id="yNext" aria-label="ปีถัดไป">›</button></div><div class="mos" id="mos"></div><div class="acts"><button class="ghost" data-close>ปิด</button></div></dialog>
+
+<dialog id="dFind" class="dlg"><h2>ค้นหา</h2><label>โน้ต วันหยุด หรือวันสำคัญ<input type="search" id="q" placeholder="เช่น สงกรานต์"></label><div class="res" id="res"></div><div class="acts"><button class="ghost" data-close>ปิด</button></div></dialog>
+
+<dialog id="dEvent" class="dlg"><h2 id="eName"></h2><p id="eWhen"></p><p id="eText"></p><p><a id="eWiki" target="_blank" rel="noopener">อ่านต่อในวิกิพีเดีย</a></p><div class="acts"><button class="ghost" id="eSay">อ่านให้ฟัง</button><button class="go" data-close>ปิด</button></div></dialog>
+
+<dialog id="dSet" class="dlg wide"><h2>ตั้งค่า</h2><div id="setBody"></div><div class="acts"><button class="go" data-close>เสร็จแล้ว</button></div></dialog>
+
+<dialog id="dAlarm" class="dlg alarm"><div class="bell"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></div><h2>ถึงเวลาแล้ว</h2><p id="aWhen"></p><p id="aText"></p><div class="acts"><button class="ghost" id="aStop">ไม่เตือนอีก</button><button class="ghost" id="aSnooze">อีก 10 นาที</button><button class="go" id="aOk">รับทราบ</button></div></dialog>
+
+<dialog id="dInk" class="ink"><div class="inkhead"><b id="iNum"></b><div><span id="iDay"></span><small id="iLun"></small></div><div class="pages" id="iPages"></div><button id="iDone" class="go">เสร็จแล้ว</button></div>
+  <div class="paper"><svg id="iSvg" viewBox="0 0 400 300" role="img" aria-label="พื้นที่เขียนลายมือ"></svg></div>
+  <div class="tools" id="iTools"></div></dialog>
+
+<div id="toast" role="status"></div>
+<script src="astronomy.browser.min.js"></script>
+<script src="core.js"></script>
+<script src="store.js"></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

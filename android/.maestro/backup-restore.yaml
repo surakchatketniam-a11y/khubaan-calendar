@@ -1,3 +1,4 @@
+# แก้ไขจากต้นฉบับ Thai Calendar ของ suksmile โดยโปรเจกต์ปฏิทินคู่บ้าน (ธ.ค. 2569): appId
 # Story 10 E2E smoke (Flow 6 / 1.10-E2E-001):
 # 1. เปิดแอป → ตั้งครั้งแรก → เขียน 2 เส้น + ลบ 1 เส้น
 # 2. เข้าการตั้งค่า (PIN 1234) → สำรองข้อมูล → ส่งออกไฟล์ (SAF) → เห็น "ส่งออกลายมือ 1 เส้นแล้ว"
@@ -8,7 +9,7 @@
 # 5. นำเข้าซ้ำไฟล์เดิม → เห็น "เพิ่มลายมือ 0 เส้น ของเดิมยังอยู่ครบ"
 # 6. กลับหน้าเดือน → เห็นลายมือที่ยังอยู่ 1 เส้น (เส้นที่ลบไม่กลับมา)
 # รัน: powershell -ExecutionPolicy Bypass -File tools\run-emulator-tests.ps1 -Serial <emulator-serial> -Mode maestro -MaestroTarget .maestro/backup-restore.yaml
-appId: com.thaicalendar.desk
+appId: app.khubaan.calendar
 ---
 - launchApp:
     clearState: true

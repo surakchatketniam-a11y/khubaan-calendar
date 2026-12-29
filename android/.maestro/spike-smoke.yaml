@@ -1,8 +1,9 @@
+# แก้ไขจากต้นฉบับ Thai Calendar ของ suksmile โดยโปรเจกต์ปฏิทินคู่บ้าน (ธ.ค. 2569): appId
 # Story 1 smoke: เปิดแอป → วาดหลายเส้น → สลับทางวาด → วาด → ล้างจอ → แอปยังอยู่
 # รัน: maestro test .maestro/spike-smoke.yaml  (ติดตั้ง debug APK ก่อน)
-appId: com.thaicalendar.desk
+appId: app.khubaan.calendar
 ---
-- clearState: com.thaicalendar.desk
+- clearState: app.khubaan.calendar
 - openLink: "thaicalendar-debug://spike"
 - extendedWaitUntil:
     visible:

@@ -1,3 +1,4 @@
+// แก้ไขจากต้นฉบับ Thai Calendar ของ suksmile โดยโปรเจกต์ปฏิทินคู่บ้าน (ธ.ค. 2569): applicationId เวอร์ชัน และชื่อไฟล์ APK
 import com.android.build.api.artifact.SingleArtifact
 
 plugins {
@@ -6,6 +7,7 @@ plugins {
 }
 
 android {
+    // namespace คงเดิมเพื่อไม่ต้องย้ายแพ็กเกจโค้ด (ไม่มีผลกับการติดตั้ง)
     namespace = "com.thaicalendar.desk"
     // Compose 1.13 ต้องการ compileSdk 37.1+ → ใช้ 37.2 (API 37 เหมือนเดิม)
     compileSdk {
@@ -15,12 +17,12 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.thaicalendar.desk"
+        applicationId = "app.khubaan.calendar"
         minSdk = 28
         targetSdk = 37
         // ทุกรุ่นใช้ applicationId และเลขเวอร์ชันเดียวกัน — ติดตั้งทับกันได้
-        versionCode = 3
-        versionName = "1.1.0"
+        versionCode = 1
+        versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // orchestrator: แยก process + ล้างข้อมูลต่อเทสต์ ให้แต่ละเทสต์เริ่มสะอาด
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
@@ -86,7 +88,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
 
-// คัดลอก APK เป็นชื่อที่บอกรุ่น: app/build/outputs/dist/thaicalendar-<รุ่น>-<versionName>[-release-unsigned].apk (release ยังไม่มี signingConfig)
+// คัดลอก APK เป็นชื่อที่บอกรุ่น: app/build/outputs/dist/khubaan-<รุ่น>-<versionName>[-release-unsigned].apk (release ยังไม่มี signingConfig)
 // (AGP 9 ไม่มี applicationVariants → ใช้ androidComponents + SingleArtifact.APK)
 abstract class CopyNamedApkTask : DefaultTask() {
     @get:InputFiles
@@ -121,7 +123,7 @@ androidComponents {
             description = "Copies the ${variant.name} APK to outputs/dist with an edition-specific file name."
             apkDirectory.set(variant.artifacts.get(SingleArtifact.APK))
             builtArtifactsLoader.set(variant.artifacts.getBuiltArtifactsLoader())
-            outputApk.set(layout.buildDirectory.file("outputs/dist/thaicalendar-$flavor-$appVersionName$suffix.apk"))
+            outputApk.set(layout.buildDirectory.file("outputs/dist/khubaan-$flavor-$appVersionName$suffix.apk"))
         }
         tasks.matching { it.name == "assemble$variantCap" }.configureEach {
             finalizedBy(copyTask)

@@ -1,3 +1,11 @@
+ปฏิทินคู่บ้าน (app.khubaan.calendar)
+This is a modified version of Thai Calendar by suksmile
+(https://github.com/somboonsrs/thai-calendar, commit 1775fff, v1.1.0).
+It is not an official release of the original project. Modified files carry a
+notice stating that they were changed. The original NOTICE follows unchanged.
+
+-------------------------------------------------------------------------------
+
 ThaiCalendar (public edition) — Third-Party Notices and Data Attributions
 Copyright 2026 suksmile
 Licensed under the Apache License, Version 2.0 (see LICENSE).
